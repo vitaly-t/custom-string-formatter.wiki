@@ -1,1 +1,1 @@
-* Consider adding a tagged-template version for `sanitizeFilterArg`
+* Consider adding full property syntax support, with tokenization.
