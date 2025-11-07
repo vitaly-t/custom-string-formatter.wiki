@@ -1,2 +1,2 @@
-* [Examples](./examples.md)
+* [Examples](./Examples)
 
