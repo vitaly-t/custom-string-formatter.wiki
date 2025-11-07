@@ -69,27 +69,35 @@ But it still can be faster, if we replace the standard (old) `readline` with our
 
 **UPDATE**
 
-Just for sports, I started working on the faster alternative to `readline`, as below, it just needs extra logic to handle lines being split by the buffer size. Otherwise, it is already 2 times faster.
+Just for sports, I tried to implement a faster alternative to `readline`, as below:
 
 ```ts
 function readLinesFast(file: string): AsyncIterable<string> {
     const rs = createReadStream(file, {encoding: 'utf-8'});
     const i = rs[Symbol.asyncIterator]();
     let cache: string[] = [];
-    const nextLine = () => {
-        const res = cache.length ? {value: cache.shift()} : {value: undefined, done: true};
-        return Promise.resolve(res);
-    }
+    let lineBreak = false;
     return {
         [Symbol.asyncIterator]: () => ({
-            next: () => cache.length ? nextLine() : i.next()
-                .then(data => {
-                    if (!data.done) {
-                        cache = data.value.replace(/\r/g, '').split('\n');
-                        // TODO: Needs to handle the fact that the buffer splits the last line more often than not.
+            next: async () => {
+                if (cache.length < 2) {
+                    const {value, done} = await i.next();
+                    if (!done) {
+                        const lines = value.replace(/\r/g, '').split('\n');
+                        if (cache.length && !lineBreak) {
+                            cache[0] += lines.shift();
+                            cache.push(...lines);
+                        } else {
+                            cache = lines;
+                        }
+                        lineBreak = value[value.length - 1] === '\n';
                     }
-                    return nextLine();
-                })
+                }
+                if (cache.length) {
+                    return {value: cache.shift(), done: false};
+                }
+                return {value: undefined, done: true};
+            }
         })
     };
 }
