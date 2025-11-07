@@ -1,6 +1,6 @@
 Some useful code examples of using `custom-string-formatter`.
 
-### Replace In Files
+### Replace In File
 
 The example below reads an input file, replaces all variables, and writes the result into the output file.
 
