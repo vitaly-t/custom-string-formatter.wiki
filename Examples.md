@@ -76,25 +76,28 @@ function readLinesFast(file: string): AsyncIterable<string> {
     const rs = createReadStream(file, {encoding: 'utf-8'});
     const i = rs[Symbol.asyncIterator]();
     let cache: string[] = [];
-    let lineBreak = false;
+    let lb = false; // line break
     return {
         [Symbol.asyncIterator]: () => ({
             next: async () => {
                 if (cache.length < 2) {
-                    const {value, done} = await i.next();
+                    const {value: v, done} = await i.next();
                     if (!done) {
-                        const lines = value.replace(/\r/g, '').split('\n');
-                        if (cache.length && !lineBreak) {
+                        const lines = v.replace(/\r/g, '').split('\n');
+                        if (cache.length && !lb) {
                             cache[0] += lines.shift();
                             cache.push.apply(cache, lines);
                         } else {
                             cache = lines;
                         }
-                        lineBreak = value[value.length - 1] === '\n';
+                        lb = v[v.length - 1] === '\n';
                     }
                 }
                 if (cache.length) {
-                    return {value: cache.shift(), done: false};
+                    const value = cache.shift();
+                    if (cache.length || value) {
+                        return {value, done: false};
+                    }
                 }
                 return {value: undefined, done: true};
             }
