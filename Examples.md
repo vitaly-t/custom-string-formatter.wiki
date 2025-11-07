@@ -4,7 +4,8 @@ Some useful code examples of using `custom-string-formatter`.
 
 The example below reads an input file, replaces all variables, and writes the result into the output file.
 
-We assume that a valid variable cannot be split into multiple lines, so we read the input file and process it line by line.
+It is implemented to handle a text file of any size, without memory overload, processing it line-by-line,
+while assuming that a valid variable cannot be split into multiple lines.
 
 ```ts
 import {createFormatter} from 'custom-string-formatter';
