@@ -51,7 +51,7 @@ async function replaceInFile(opts: IReplaceInFileOptions) {
     const input = createReadStream(opts.sourceFile);
     const output = createWriteStream(opts.destFile);
     const rl = readline.createInterface({input, crlfDelay: Infinity});
-    const cs = opts.cacheSize ?? 1000;
+    const cs = opts.cacheSize ?? 10000;
     let cache: string = '';
     for await(const line of rl) {
         cache += format(line, opts.values) + EOL;
