@@ -35,6 +35,5 @@ async function replaceInFile(opts: IReplaceInFileOptions) {
 ```
 
 I tested it under Windows 11 and Node v24, and it took roughly 100ms to process an XML file with 100,000 lines in it,
-and with 99% of time spent in writing the output file line-by-line, which isn't very efficient, so further optimization
-is possible.
+and with 99% of time spent in the line-by-line processing, which isn't very efficient, so further optimization is possible.
 
