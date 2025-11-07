@@ -86,7 +86,7 @@ function readLinesFast(file: string): AsyncIterable<string> {
                 .then(data => {
                     if (!data.done) {
                         cache = data.value.replace(/\r/g, '').split('\n');
-                        // TODO: Needs to handle the fact that the buffer often splits the lines.
+                        // TODO: Needs to handle the fact that the buffer splits the last line more often than not.
                     }
                     return nextLine();
                 })
