@@ -37,3 +37,32 @@ async function replaceInFile(opts: IReplaceInFileOptions) {
 I tested it under Windows 11 and Node v24, and it took roughly 100ms to process an XML file with 100,000 lines in it,
 and with 99% of time spent in the line-by-line processing, which isn't very efficient, so further optimization is possible.
 
+For example, if we try caching the output as shown below, the speed improves twice:
+
+```ts
+interface IReplaceInFileOptions {
+    sourceFile: string;
+    destFile: string;
+    values: { [key: string]: any };
+    cacheSize?: number;
+}
+
+async function replaceInFile(opts: IReplaceInFileOptions) {
+    const input = createReadStream(opts.sourceFile);
+    const output = createWriteStream(opts.destFile);
+    const rl = readline.createInterface({input, crlfDelay: Infinity});
+    const cs = opts.cacheSize ?? 1000;
+    let cache: string = '';
+    for await(const line of rl) {
+        cache += format(line, opts.values) + EOL;
+        if (cache.length > cs) {
+            output.write(cache);
+            cache = '';
+        }
+    }
+    output.write(cache);
+    output.end();
+}
+```
+
+But it still can be faster, if we replace the standard (old) `readline` with our own reader that supports caching, but that's pushing it out of scope here.
