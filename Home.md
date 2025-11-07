@@ -1,2 +1,1 @@
-* [Examples](./Examples)
-
+* [Examples](./Examples) - of using `custom-string-formatter`
