@@ -4,7 +4,9 @@
 
 Below is an implementation for using `custom-string-formatter` to read an input file, replace all variables and write the result into the output file.
 
-```
+We assume that a valid variable cannot be split into multiple lines, so we read the input file and process it line by line.
+
+```ts
 import {createFormatter} from 'custom-string-formatter';
 import {createReadStream, createWriteStream} from 'node:fs';
 import * as readline from 'node:readline';
