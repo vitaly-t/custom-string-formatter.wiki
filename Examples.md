@@ -69,7 +69,7 @@ But it still can be faster, if we replace the standard (old) `readline` with our
 
 **UPDATE**
 
-Just for sports, I started working on the faster alternative to `readline`, as below, it just needs extra logic to handle lines being split by the buffer size.
+Just for sports, I started working on the faster alternative to `readline`, as below, it just needs extra logic to handle lines being split by the buffer size. Otherwise, it is already 2 times faster.
 
 ```ts
 function readLinesFast(file: string): AsyncIterable<string> {
