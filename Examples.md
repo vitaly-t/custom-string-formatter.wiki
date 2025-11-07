@@ -66,3 +66,31 @@ async function replaceInFile(opts: IReplaceInFileOptions) {
 ```
 
 But it still can be faster, if we replace the standard (old) `readline` with our own reader that supports caching, but that's pushing it out of scope here.
+
+**UPDATE**
+
+Just for sports, I started working on the faster alternative to `readline`, as below, it just needs extra logic to handle lines being split by the buffer size.
+
+```ts
+function readLinesFast(file: string): AsyncIterable<string> {
+    const rs = createReadStream(file, {encoding: 'utf-8'});
+    const i = rs[Symbol.asyncIterator]();
+    let cache: string[] = [];
+    const nextLine = () => {
+        const res = cache.length ? {value: cache.shift()} : {value: undefined, done: true};
+        return Promise.resolve(res);
+    }
+    return {
+        [Symbol.asyncIterator]: () => ({
+            next: () => cache.length ? nextLine() : i.next()
+                .then(data => {
+                    if (!data.done) {
+                        cache = data.value.replace(/\r/g, '').split('\n');
+                        // TODO: Needs to handle the fact that the buffer often splits the lines.
+                    }
+                    return nextLine();
+                })
+        })
+    };
+}
+```
