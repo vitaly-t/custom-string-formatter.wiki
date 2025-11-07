@@ -86,7 +86,7 @@ function readLinesFast(file: string): AsyncIterable<string> {
                         const lines = value.replace(/\r/g, '').split('\n');
                         if (cache.length && !lineBreak) {
                             cache[0] += lines.shift();
-                            cache.push(...lines);
+                            cache.push.apply(cache, lines);
                         } else {
                             cache = lines;
                         }
@@ -103,5 +103,5 @@ function readLinesFast(file: string): AsyncIterable<string> {
 }
 ```
 
-My tests however showed that it is only 30% faster than `readline`, so perhaps not worth a custom solution.
+My tests however showed that it is only 30% - 35% faster than `readline`, so perhaps not worth a custom solution.
 
