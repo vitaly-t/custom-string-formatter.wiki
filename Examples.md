@@ -102,3 +102,6 @@ function readLinesFast(file: string): AsyncIterable<string> {
     };
 }
 ```
+
+My tests however showed that it is only 30% faster than `readline`, so perhaps not worth a custom solution.
+
