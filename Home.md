@@ -1,1 +1,2 @@
-Welcome to the custom-string-formatter wiki!
+* [Examples](./examples.md)
+
