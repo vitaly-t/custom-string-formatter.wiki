@@ -25,6 +25,24 @@ Example of using it:
 
 ...to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
 
+**Q:** Why didn't we implement the filter to simply use `value` itself as function?
+**A:** Because in that case, we will have no call context for the function (`this` value inside the function)
+
+Otherwise, we could just do:
+
+```ts
+class FuncFilter implements IFilter {
+    transform(value: any, args: string[]): any {
+        if (typeof value === 'function') {
+            return value.apply(null, args);
+        }
+        throw new Error(`Filter "func" expected function "${value}" present`);
+    }
+}
+```
+
+...and call it like so `${myFunc | func : one : two}`, but the function will have no `this` call context then.
+
 ### Date Filter
 
 Below we implement `date` filter that accepts one optional argument to determine how to format a date:
