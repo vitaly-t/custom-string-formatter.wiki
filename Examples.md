@@ -25,7 +25,7 @@ Example of using it:
 
 ...to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
 
-**Q:** Why didn't we implement the filter to simply use `value` itself as function?
+**Q:** Why didn't we implement the filter to simply use `value` itself as function?<br/>
 **A:** Because in that case, we will have no call context for the function (`this` value inside the function)
 
 Otherwise, we could just do:
