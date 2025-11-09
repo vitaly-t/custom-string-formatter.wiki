@@ -1,5 +1,8 @@
 Some useful code examples of using `custom-string-formatter`.
 
+* [Replace In File](#replace-in-file)
+* [Date Filter](#date-filter)
+
 ### Replace In File
 
 The example below reads an input file, replaces all variables, and writes the result into the output file.
