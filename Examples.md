@@ -165,4 +165,6 @@ class FuncFilter implements IFilter {
 }
 ```
 
-Example of using it: `${this | func : myFunc | one | two}`, to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
+Example of using it:
+> ${this | func : myFunc | one | two}
+to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
