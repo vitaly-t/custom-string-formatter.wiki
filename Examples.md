@@ -132,3 +132,13 @@ class DateFilter implements IFilter<Date | number, string> {
     }
 }
 ```
+
+Or a more flexible solution, using a library like `dayjs` and accepting the formatting string as an argument:
+
+```ts
+class DateFilter implements IFilter<Date | number, string> {
+    transform(value: Date | number, args: string[]): string {
+        return dayjs(value).format(args[0]);
+    }
+}
+```
