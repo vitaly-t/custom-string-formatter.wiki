@@ -147,3 +147,22 @@ class DateFilter implements IFilter<Date | number, string> {
 ```
 
 [dayjs]:https://github.com/iamkun/dayjs
+
+### Function Filter
+
+When getting a value requires that you call a function, possibly with parameters, you can implement a very simple filter for that:
+
+```ts
+class FuncFilter implements IFilter {
+    transform(value: any, args: string[]): any {
+        const func = value?.[args[0]];
+        if (typeof func === 'function') {
+            return func.apply(value, args.slice(1));
+        }
+        throw new Error(`Filter "func" expected function "${args[0]}" present`);
+    }
+}
+```
+
+Example of using it: `${this | func : myFunc | one | two}`, to produce result from function `myFunc("one", "two")`
+invoked on `this` - the parameter object itself.
