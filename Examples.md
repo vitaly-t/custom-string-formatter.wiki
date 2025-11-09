@@ -1,8 +1,64 @@
 Some useful code examples of using `custom-string-formatter`.
 
-* [Replace In File](#replace-in-file)
-* [Date Filter](#date-filter)
 * [Function Filter](#function-filter)
+* [Date Filter](#date-filter)
+* [Replace In File](#replace-in-file)
+
+### Function Filter
+
+To get a value from a function (possibly with parameters), you can implement a filter for that:
+
+```ts
+class FuncFilter implements IFilter {
+    transform(value: any, args: string[]): any {
+        const func = value?.[args[0]]; // out function
+        if (typeof func === 'function') {
+            return func.apply(value, args.slice(1));
+        }
+        throw new Error(`Filter "func" expected function "${args[0]}" present`);
+    }
+}
+```
+
+Example of using it:
+> ${this | func : myFunc : one : two}
+
+...to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
+
+### Date Filter
+
+Below we implement `date` filter that accepts one optional argument to determine how to format a date:
+
+* `short` (default), i.e. ` 09-11-2025; 11:21`
+* `long`, i.e. ` 09-Nov-2025; 11:17:21`
+
+```ts
+class DateFilter implements IFilter<Date | number, string> {
+    transform(value: Date | number, args: string[]): string {
+        const d = value instanceof Date ? value : new Date(value);
+        const day = String(d.getDate()).padStart(2, '0');
+        const hour = String(d.getHours()).padStart(2, '0');
+        const minute = String(d.getMinutes()).padStart(2, '0');
+        if (args[0] === 'long') {
+            const month = d.toLocaleString('default', {month: 'short'});
+            const second = String(d.getSeconds()).padStart(2, '0');
+            return `${day}-${month}-${d.getFullYear()}; ${hour}:${minute}:${second}`;
+        }
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        return `${day}-${month}-${d.getFullYear()}; ${hour}:${minute}`;
+    }
+}
+```
+
+Or a more flexible solution, using a library like [dayjs] and accepting the formatting string as an argument:
+
+```ts
+class DateFilter implements IFilter<Date | number, string> {
+    transform(value: Date | number, args: string[]): string {
+        return dayjs(value).format(args[0]);
+    }
+}
+```
 
 ### Replace In File
 
@@ -112,60 +168,4 @@ function readLinesFast(file: string): AsyncIterable<string> {
 
 My tests however showed that it is only 30% - 35% faster than `readline`, so perhaps not worth a custom solution.
 
-### Date Filter
-
-Below we implement `date` filter that accepts one optional argument to determine how to format a date:
-
-* `short` (default), i.e. ` 09-11-2025; 11:21`
-* `long`, i.e. ` 09-Nov-2025; 11:17:21`
-
-```ts
-class DateFilter implements IFilter<Date | number, string> {
-    transform(value: Date | number, args: string[]): string {
-        const d = value instanceof Date ? value : new Date(value);
-        const day = String(d.getDate()).padStart(2, '0');
-        const hour = String(d.getHours()).padStart(2, '0');
-        const minute = String(d.getMinutes()).padStart(2, '0');
-        if (args[0] === 'long') {
-            const month = d.toLocaleString('default', {month: 'short'});
-            const second = String(d.getSeconds()).padStart(2, '0');
-            return `${day}-${month}-${d.getFullYear()}; ${hour}:${minute}:${second}`;
-        }
-        const month = String(d.getMonth() + 1).padStart(2, '0');
-        return `${day}-${month}-${d.getFullYear()}; ${hour}:${minute}`;
-    }
-}
-```
-
-Or a more flexible solution, using a library like [dayjs] and accepting the formatting string as an argument:
-
-```ts
-class DateFilter implements IFilter<Date | number, string> {
-    transform(value: Date | number, args: string[]): string {
-        return dayjs(value).format(args[0]);
-    }
-}
-```
-
 [dayjs]:https://github.com/iamkun/dayjs
-
-### Function Filter
-
-To get a value from a function (possibly with parameters), you can implement a filter for that:
-
-```ts
-class FuncFilter implements IFilter {
-    transform(value: any, args: string[]): any {
-        const func = value?.[args[0]]; // out function
-        if (typeof func === 'function') {
-            return func.apply(value, args.slice(1));
-        }
-        throw new Error(`Filter "func" expected function "${args[0]}" present`);
-    }
-}
-```
-
-Example of using it:
-> ${this | func : myFunc : one : two}
-
-to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
