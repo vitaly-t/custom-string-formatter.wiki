@@ -2,6 +2,7 @@ Some useful code examples of using `custom-string-formatter`.
 
 * [Replace In File](#replace-in-file)
 * [Date Filter](#date-filter)
+* [Function Filter](#function-filter)
 
 ### Replace In File
 
@@ -150,12 +151,12 @@ class DateFilter implements IFilter<Date | number, string> {
 
 ### Function Filter
 
-When getting a value requires that you call a function, possibly with parameters, you can implement a very simple filter for that:
+To get a value from a function (possibly with parameters), you can implement a filter for that:
 
 ```ts
 class FuncFilter implements IFilter {
     transform(value: any, args: string[]): any {
-        const func = value?.[args[0]];
+        const func = value?.[args[0]]; // out function
         if (typeof func === 'function') {
             return func.apply(value, args.slice(1));
         }
@@ -164,5 +165,4 @@ class FuncFilter implements IFilter {
 }
 ```
 
-Example of using it: `${this | func : myFunc | one | two}`, to produce result from function `myFunc("one", "two")`
-invoked on `this` - the parameter object itself.
+Example of using it: `${this | func : myFunc | one | two}`, to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
