@@ -11,7 +11,7 @@ To get a value from a function (possibly with parameters), you can implement a f
 ```ts
 class FuncFilter implements IFilter {
     transform(value: any, args: string[]): any {
-        const func = value?.[args[0]]; // out function
+        const func = value?.[args[0]]; // our function
         if (typeof func === 'function') {
             return func.apply(value, args.slice(1));
         }
