@@ -23,9 +23,9 @@ class FuncFilter implements IFilter {
 Such filter is a good example of having to use the third parameter - property-resolution context as [IPropertyContext].
 
 Example of using it:
-> ${myFunc | func : one : two}
+> ${prop1.prop2.myFunc | func : one : two}
 
-...to invoke `myFunc("one", "two")` with `this` set to the parameter object itself.
+...to invoke `prop1.prop2.myFunc("one", "two")` with `this` set to the value of `prop2`.
 
 ### Date Filter
 
