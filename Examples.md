@@ -29,6 +29,7 @@ Example of using it:
 
 And when used with just one property name, like so:
 > ${myFunc | func : one : two}
+
 ...then `this` will be set to the parameter-object itself.
 
 ### Date Filter
