@@ -10,15 +10,17 @@ To get a value from a function (possibly with parameters), you can implement a f
 
 ```ts
 class FuncFilter implements IFilter {
-    transform(value: any, args: string[], context: IPropertyContext): any {
+    transform(value: any, args: string[], ctx: IPropertyContext): any {
         if (typeof value === 'function') {
-            return value.apply(context.parent, args);
+            return value.apply(ctx.parent, args);
         }
-        throw new Error(`Filter "func" expected "${context.path}" to be a function`);
+        throw new Error(`Filter "func" expected "${ctx.path}" to be a function`);
     }
 }
 // inside formatter: filters = {func : new FuncFilter()}
 ```
+
+Such filter is a good example of having to use the third parameter - property-resolution context.
 
 Example of using it:
 > ${myFunc | func : one : two}
