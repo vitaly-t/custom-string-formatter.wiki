@@ -25,7 +25,7 @@ Such filter is a good example of having to use the third parameter - property-re
 Example of using it:
 > ${prop1.prop2.myFunc | func : one : two}
 
-...to invoke `prop1.prop2.myFunc("one", "two")` with `this` set to the value of `prop2`.
+...to invoke `prop1.prop2.myFunc("one", "two")` with `this` (call context) set to the value of `prop2` (as parent object).
 
 ### Date Filter
 
