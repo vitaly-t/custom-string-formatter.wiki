@@ -20,7 +20,7 @@ class FuncFilter implements IFilter {
 // inside formatter: filters = {func : new FuncFilter()}
 ```
 
-Such filter is a good example of having to use the third parameter - property-resolution context [IPropertyContext].
+Such filter is a good example of having to use the third parameter - property-resolution context as [IPropertyContext].
 
 Example of using it:
 > ${myFunc | func : one : two}
