@@ -10,12 +10,11 @@ To get a value from a function (possibly with parameters), you can implement a f
 
 ```ts
 class FuncFilter implements IFilter {
-    transform(value: any, args: string[]) {
-        const func = value?.[args[0]]; // our function
-        if (typeof func === 'function') {
-            return func.apply(value, args.slice(1));
+    transform(value: any, args: string[], context: IPropertyContext): any {
+        if (typeof value === 'function') {
+            return value.apply(context.parent, args);
         }
-        throw new Error(`Filter "func" expected function "${args[0]}" present`);
+        throw new Error(`Filter "func" expected "${context.path}" to be a function`);
     }
 }
 ```
@@ -23,25 +22,7 @@ class FuncFilter implements IFilter {
 Example of using it:
 > ${this | func : myFunc : one : two}
 
-...to invoke `myFunc("one", "two")` on `this` - the parameter object itself.
-
-**Q:** Why didn't we implement the filter to simply use `value` itself as function?<br/>
-**A:** Because in that case, we will have no call context for the function (`this` value inside the function)
-
-Otherwise, we could just do:
-
-```ts
-class FuncFilter implements IFilter {
-    transform(value: any, args: string[]): any {
-        if (typeof value === 'function') {
-            return value.apply(null, args);
-        }
-        throw new Error(`Filter "func" expected function "${value}" present`);
-    }
-}
-```
-
-...and call it like so `${myFunc | func : one : two}`, but the function will have no `this` call context then.
+...to invoke `myFunc("one", "two")` with `this` set to the parameter object itself.
 
 ### Date Filter
 
