@@ -20,7 +20,7 @@ class FuncFilter implements IFilter {
 // inside formatter: filters = {func : new FuncFilter()}
 ```
 
-Such filter is a good example of having to use the third parameter - property-resolution context.
+Such filter is a good example of having to use the third parameter - property-resolution context [IPropertyContext].
 
 Example of using it:
 > ${myFunc | func : one : two}
@@ -150,3 +150,4 @@ function readLinesFast(file: string): AsyncIterable<string> {
 My tests however showed that it is only 30% - 35% faster than `readline`, so perhaps not worth a custom solution.
 
 [dayjs]:https://github.com/iamkun/dayjs
+[IPropertyContext]:https://vitaly-t.github.io/custom-string-formatter/interfaces/IPropertyContext.html
