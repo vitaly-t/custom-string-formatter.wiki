@@ -20,7 +20,7 @@ class FuncFilter implements IFilter {
 ```
 
 Example of using it:
-> ${this | func : myFunc : one : two}
+> ${myFunc | func : one : two}
 
 ...to invoke `myFunc("one", "two")` with `this` set to the parameter object itself.
 
