@@ -27,6 +27,10 @@ Example of using it:
 
 ...to invoke `prop1.prop2.myFunc("one", "two")` with `this` (call context) set to the value of `prop2` (as parent object).
 
+And when used with just one property name, like so:
+> ${myFunc | func : one : two}
+...then `this` will be set to the parameter-object itself.
+
 ### Date Filter
 
 Date-formatting filter, using library [dayjs] and accepting the formatting string as an argument:
