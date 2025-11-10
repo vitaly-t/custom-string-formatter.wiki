@@ -17,6 +17,7 @@ class FuncFilter implements IFilter {
         throw new Error(`Filter "func" expected "${context.path}" to be a function`);
     }
 }
+// inside formatter: filters = {func : new FuncFilter()}
 ```
 
 Example of using it:
