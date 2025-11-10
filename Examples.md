@@ -27,30 +27,7 @@ Example of using it:
 
 ### Date Filter
 
-Below we implement `date` filter that accepts one optional argument to determine how to format a date:
-
-* `short` (default), i.e. ` 09-11-2025; 11:21`
-* `long`, i.e. ` 09-Nov-2025; 11:17:21`
-
-```ts
-class DateFilter implements IFilter<Date | number, string> {
-    transform(value: Date | number, args: string[]): string {
-        const d = value instanceof Date ? value : new Date(value);
-        const day = String(d.getDate()).padStart(2, '0');
-        const hour = String(d.getHours()).padStart(2, '0');
-        const minute = String(d.getMinutes()).padStart(2, '0');
-        if (args[0] === 'long') {
-            const month = d.toLocaleString('default', {month: 'short'});
-            const second = String(d.getSeconds()).padStart(2, '0');
-            return `${day}-${month}-${d.getFullYear()}; ${hour}:${minute}:${second}`;
-        }
-        const month = String(d.getMonth() + 1).padStart(2, '0');
-        return `${day}-${month}-${d.getFullYear()}; ${hour}:${minute}`;
-    }
-}
-```
-
-Or a more flexible solution, using a library like [dayjs] and accepting the formatting string as an argument:
+Date-formatting filter, using library [dayjs] and accepting the formatting string as an argument:
 
 ```ts
 class DateFilter implements IFilter<Date | number, string> {
