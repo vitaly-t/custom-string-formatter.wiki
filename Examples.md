@@ -32,9 +32,11 @@ Example of using it:
 Date-formatting filter, using library [dayjs] and accepting the formatting string as an argument:
 
 ```ts
-class DateFilter implements IFilter<Date | number, string> {
-    transform(value: Date | number, args: string[]): string {
-        return dayjs(value).format(args[0]);
+type DateInput = Date | number | string; // inputs that dayjs supports
+
+class DateFilter implements IFilter<DateInput, string> {
+    transform(value: DateInput, args: string[]): string {
+        return dayjs(value).format(args[0]); // use dayjs to format the date
     }
 }
 ```
