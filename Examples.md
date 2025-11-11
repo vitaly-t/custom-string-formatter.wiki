@@ -32,15 +32,17 @@ And when used with just one property name, like so:
 
 ...then `this` will be set to the parameter-object itself as the parent / container.
 
-Below we implement a typed function filter, i.e. one that can supports a custom syntax to parse arguments accordingly:
+Above, the filter can only pass arguments into a function as strings. For a smarter filter, which can convert
+arguments to correct types (using special syntax), see the example below.
 
 ```ts
 class TypedFuncFilter implements IFilter {
     transform(value: any, args: string[], context: IPropertyContext): any {
         if (typeof value === 'function') {
-            // Supporting typed arguments for strings that start with:
+            // Supporting typed arguments for strings that start with,
+            // the following letter (case-insensitive):
             //
-            // B^ - for boolean, i.e. B^true, B^false
+            // B^ - for boolean, i.e. B^true, B^false, B^1, B^0
             // N^ - for number, i.e. N^123, N^-123.45
             // S^ - for string (default)
             // J^ - for JSON, i.e. J^{"a":123}
@@ -55,7 +57,7 @@ class TypedFuncFilter implements IFilter {
                     return a;
                 }
                 const val = m[2];
-                switch (m[1]) {
+                switch (m[1].toUpperCase()) {
                     case 'B':
                         return val === 'true' || val === '1';
                     case 'N':
