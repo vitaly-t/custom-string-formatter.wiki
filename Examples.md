@@ -51,6 +51,9 @@ class TypedFuncFilter implements IFilter {
             // E^ - (empty) for null
             const res = args.map(a => {
                 const m = a.match(/^([BNSJDRAUE])\^(.*)/i);
+                if (!m) {
+                    return a;
+                }
                 const val = m[2];
                 switch (m[1]) {
                     case 'B':
