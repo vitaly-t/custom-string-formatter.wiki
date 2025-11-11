@@ -91,6 +91,33 @@ So if we use it like so:
 
 ...`myFunc` will receive arguments converted to correct types: `true`, `123`, `['a', 'b', 'c']`
 
+Another example, showing it working well for JSON:
+
+```ts
+const obj = {
+    msg: 'hello! :)',
+    value: -12.34,
+    list: ['first', 2, {one: 111}]
+};
+
+const flt = sanitizeFilterArgs(JSON.stringify(obj)); // stringify + sanitize our object
+
+const s = format(`$<myFunc | tf : J^${flt}>`, {
+    myFunc(param: any) {
+        console.log(param);
+        return 'something';
+    }
+});
+console.log(s);
+```
+
+Output below shows that `myFunc` receives correct object:
+
+```js
+{ msg: 'hello! :)', value: -12.34, list: [ 'first', 2, { one: 111 } ] }
+something
+```
+
 ### Date Filter
 
 Date-formatting filter, using library [dayjs] and accepting the formatting string as an argument:
