@@ -14,7 +14,7 @@ class FuncFilter implements IFilter {
         if (typeof value === 'function') {
             return value.apply(ctx.parent, args);
         }
-        throw new Error(`Filter "func" expected "${ctx.path}" to be a function`);
+        throw new Error(`FuncFilter expected "${ctx.path}" to be a function`);
     }
 }
 // inside formatter: filters = {func : new FuncFilter()}
@@ -31,6 +31,60 @@ And when used with just one property name, like so:
 > ${myFunc | func : one : two}
 
 ...then `this` will be set to the parameter-object itself as the parent / container.
+
+Below we implement a typed function filter, i.e. one that can supports a custom syntax to parse arguments accordingly:
+
+```ts
+class TypedFuncFilter implements IFilter {
+    transform(value: any, args: string[], context: IPropertyContext): any {
+        if (typeof value === 'function') {
+            // Supporting typed arguments for strings that start with:
+            //
+            // B^ - for boolean, i.e. B^true, B^false
+            // N^ - for number, i.e. N^123, N^-123.45
+            // S^ - for string (default)
+            // J^ - for JSON, i.e. J^{"a":123}
+            // D^ - for Date, i.e. D^2025-11-09T12:34:56.789Z
+            // R^ - for RegExp, i.e. R^/abc/i
+            // A^ - for array, i.e. A^1,2,3
+            // U^ - for undefined
+            // E^ - (empty) for null
+            const res = args.map(a => {
+                const m = a.match(/^([BNSJDRAUE])\^(.*)/i);
+                const val = m[2];
+                switch (m[1]) {
+                    case 'B':
+                        return val === 'true' || val === '1';
+                    case 'N':
+                        return Number(val);
+                    case 'J':
+                        return JSON.parse(val);
+                    case 'D':
+                        return new Date(val);
+                    case 'R':
+                        return new RegExp(val);
+                    case 'A':
+                        return val.split(',');
+                    case 'U':
+                        return undefined;
+                    case 'E':
+                        return null;
+                    default:
+                        return val;
+                }
+            });
+            return value.apply(context.parent, res);
+        }
+        throw new Error(`TypedFuncFilter expected "${context.path}" to be a function`);
+    }
+}
+// inside formatter: filters = {tf : new TypedFuncFilter()}
+```
+
+So if we use it like so:
+> ${myFunc | func : B^true : N^123, A^a,b,c}
+
+...`myFunc` will received typed arguments as `true`, 123, ['a', 'b', 'c']
 
 ### Date Filter
 
