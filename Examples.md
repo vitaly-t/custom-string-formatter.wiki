@@ -39,7 +39,7 @@ arguments to correct types (using special syntax), see the example below.
 class TypedFuncFilter implements IFilter {
     transform(value: any, args: string[], context: IPropertyContext): any {
         if (typeof value === 'function') {
-            // Supporting typed arguments for strings that start with,
+            // Supporting typed arguments for strings that start with
             // the following letter (case-insensitive):
             //
             // B^ - for boolean, i.e. B^true, B^false, B^1, B^0
