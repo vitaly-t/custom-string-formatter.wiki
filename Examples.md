@@ -56,7 +56,7 @@ class TypedFuncFilter implements IFilter {
                 if (!m) {
                     return a;
                 }
-                const val = m[2];
+                const val = m[2].trim();
                 switch (m[1].toUpperCase()) {
                     case 'B':
                         return val === 'true' || val === '1';
@@ -75,7 +75,7 @@ class TypedFuncFilter implements IFilter {
                     case 'E':
                         return null;
                     default:
-                        return val;
+                        return m[2]; // for S^
                 }
             });
             return value.apply(context.parent, res);
