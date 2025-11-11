@@ -89,7 +89,7 @@ class TypedFuncFilter implements IFilter {
 So if we use it like so:
 > ${myFunc | tf : B^true : N^123 : A^a,b,c}
 
-...`myFunc` will received typed arguments as `true`, 123, ['a', 'b', 'c']
+...`myFunc` will receive arguments converted to correct types: `true`, `123`, `['a', 'b', 'c']`
 
 ### Date Filter
 
