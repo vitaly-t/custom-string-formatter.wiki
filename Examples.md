@@ -51,7 +51,7 @@ class TypedFuncFilter implements IFilter {
             // A^ - for array, i.e. A^1,2,3
             // U^ - for undefined
             // E^ - (empty) for null
-            const res = args.map(a => {
+            args = args.map(a => {
                 const m = a.match(/^([BNSJDRAUE])\^(.*)/i);
                 if (!m) {
                     return a;
@@ -78,7 +78,7 @@ class TypedFuncFilter implements IFilter {
                         return m[2]; // for S^
                 }
             });
-            return value.apply(context.parent, res);
+            return value.apply(context.parent, args);
         }
         throw new Error(`TypedFuncFilter expected "${context.path}" to be a function`);
     }
