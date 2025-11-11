@@ -85,7 +85,7 @@ class TypedFuncFilter implements IFilter {
 ```
 
 So if we use it like so:
-> ${myFunc | func : B^true : N^123, A^a,b,c}
+> ${myFunc | tf : B^true : N^123, A^a,b,c}
 
 ...`myFunc` will received typed arguments as `true`, 123, ['a', 'b', 'c']
 
