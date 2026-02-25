@@ -69,7 +69,7 @@ class TypedFuncFilter implements IFilter {
                     case 'R':
                         return new RegExp(val);
                     case 'A':
-                        return val.split(',');
+                        return val.split(',').map(a => a.trim());
                     case 'U':
                         return undefined;
                     case 'E':
